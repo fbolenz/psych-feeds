@@ -58,6 +58,22 @@ def strip_trailing_brackets(text: str) -> str:
     return text  # unbalanced brackets: leave unchanged
 
 
+# Character replacements applied to all text in the feed (titles, abstracts, ...).
+# Also catches the HTML-entity spellings that can appear inside HTML descriptions.
+REPLACEMENTS = {
+    "’": "'",      # ’ right single quotation mark
+    "&rsquo;": "'",
+    "&#8217;": "'",
+    "&#x2019;": "'",
+}
+
+
+def replace_chars(text: str) -> str:
+    for old, new in REPLACEMENTS.items():
+        text = text.replace(old, new)
+    return text
+
+
 def local_name(tag) -> str:
     return etree.QName(tag).localname if isinstance(tag, str) else ""
 
@@ -67,6 +83,10 @@ def clean_feed(xml_bytes: bytes) -> bytes:
     for el in root.iter():
         if not isinstance(el.tag, str):
             continue
+        if el.text:
+            el.text = replace_chars(el.text)
+        if el.tail:
+            el.tail = replace_chars(el.tail)
         if el.tag in TEXT_FIELDS or local_name(el.tag) in TEXT_FIELDS:
             # Skip channel-level description; clean only per-entry fields
             parent = el.getparent()
