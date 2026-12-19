@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Typing feed format test</title>
+  <link>https://fbolenz.github.io/psych-feeds/typing-test.xml</link>
+  <description>Four ways of encoding indentation</description>
+  <item>
+    <guid isPermaLink="false">typing-test-A</guid>
+    <pubDate>Sat, 19 Dec 2026 10:44:16 +0000</pubDate>
+    <description>&lt;pre&gt;&lt;code&gt;# Variant A: count even numbers
+def count_even(nums: list[int]) -&amp;gt; int:
+	total = 0
+	for n in nums:
+		if n % 2 == 0:
+			total += 1
+	return total
+&lt;/code&gt;&lt;/pre&gt;</description>
+  </item>
+  <item>
+    <guid isPermaLink="false">typing-test-B</guid>
+    <pubDate>Sat, 19 Dec 2026 10:43:16 +0000</pubDate>
+    <description># Variant B: count even numbers
+def count_even(nums: list[int]) -&gt; int:
+	total = 0
+	for n in nums:
+		if n % 2 == 0:
+			total += 1
+	return total
+</description>
+  </item>
+  <item>
+    <guid isPermaLink="false">typing-test-C</guid>
+    <pubDate>Sat, 19 Dec 2026 10:42:16 +0000</pubDate>
+    <description># Variant C: count even numbers&lt;br&gt;def count_even(nums: list[int]) -&amp;gt; int:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;total = 0&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;for n in nums:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;if n % 2 == 0:&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;total += 1&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;return total</description>
+  </item>
+  <item>
+    <guid isPermaLink="false">typing-test-D</guid>
+    <pubDate>Sat, 19 Dec 2026 10:41:16 +0000</pubDate>
+    <description># Variant D: count even numbers
+def count_even(nums: list[int]) -&gt; int:
+    total = 0
+    for n in nums:
+        if n % 2 == 0:
+            total += 1
+    return total
+</description>
+  </item>
+</channel>
+</rss>
