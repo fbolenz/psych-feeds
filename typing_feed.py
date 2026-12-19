@@ -32,11 +32,10 @@ def save(entries):
 def build(entries):
     items = []
     for e in entries:
-        body = (f"<p>{len(e['code'])} characters</p>"
-                f"<pre><code>{html.escape(e['code'])}</code></pre>")
+        # Only the code is shown; the title is kept in entries.json for topic tracking.
+        body = f"<pre><code>{html.escape(e['code'])}</code></pre>"
         items.append(
             "  <item>\n"
-            f"    <title>{escape(e['title'])}</title>\n"
             f"    <guid isPermaLink=\"false\">typing-{e['id']}</guid>\n"
             f"    <pubDate>{e['date']}</pubDate>\n"
             f"    <description>{escape(body)}</description>\n"

@@ -5,58 +5,57 @@
   <link>https://fbolenz.github.io/psych-feeds/typing.xml</link>
   <description>One Python script (1000-1500 characters) per day for typing practice</description>
   <item>
-    <title>Dataclasses: a reading tracker</title>
     <guid isPermaLink="false">typing-2026-12-19</guid>
-    <pubDate>Sat, 19 Dec 2026 10:18:05 +0000</pubDate>
-    <description>&lt;p&gt;1427 characters&lt;/p&gt;&lt;pre&gt;&lt;code&gt;&amp;quot;&amp;quot;&amp;quot;Track reading progress for a small personal library.&amp;quot;&amp;quot;&amp;quot;
+    <pubDate>Sat, 19 Dec 2026 10:35:01 +0000</pubDate>
+    <description>&lt;pre&gt;&lt;code&gt;# Track reading progress for a small personal library
 from dataclasses import dataclass, field
 from datetime import date
 
 
 @dataclass
 class Book:
-    title: str
-    author: str
-    pages: int
-    pages_read: int = 0
-    finished_on: date | None = None
+	title: str
+	author: str
+	pages: int
+	pages_read: int = 0
+	finished_on: date | None = None
 
-    @property
-    def progress(self) -&amp;gt; float:
-        return self.pages_read / self.pages if self.pages else 0.0
+	@property
+	def progress(self) -&amp;gt; float:
+		return self.pages_read / self.pages if self.pages else 0.0
 
-    def read(self, n: int) -&amp;gt; None:
-        self.pages_read = min(self.pages, self.pages_read + n)
-        if self.pages_read == self.pages and self.finished_on is None:
-            self.finished_on = date.today()
+	def read(self, n: int) -&amp;gt; None:
+		self.pages_read = min(self.pages, self.pages_read + n)
+		if self.pages_read == self.pages and self.finished_on is None:
+			self.finished_on = date.today()
 
 
 @dataclass
 class Library:
-    books: list[Book] = field(default_factory=list)
+	books: list[Book] = field(default_factory=list)
 
-    def add(self, book: Book) -&amp;gt; None:
-        self.books.append(book)
+	def add(self, book: Book) -&amp;gt; None:
+		self.books.append(book)
 
-    def unfinished(self) -&amp;gt; list[Book]:
-        return [b for b in self.books if b.finished_on is None]
+	def unfinished(self) -&amp;gt; list[Book]:
+		return [b for b in self.books if b.finished_on is None]
 
-    def summary(self) -&amp;gt; str:
-        lines = []
-        for b in sorted(self.books, key=lambda b: b.progress, reverse=True):
-            bar = &amp;quot;#&amp;quot; * int(b.progress * 20)
-            lines.append(f&amp;quot;{b.title:&amp;lt;24} [{bar:&amp;lt;20}] {b.progress:6.1%}&amp;quot;)
-        return &amp;quot;\n&amp;quot;.join(lines)
+	def summary(self) -&amp;gt; str:
+		lines = []
+		for b in sorted(self.books, key=lambda b: b.progress, reverse=True):
+			bar = &amp;quot;#&amp;quot; * int(b.progress * 20)
+			lines.append(f&amp;quot;{b.title:&amp;lt;24} [{bar:&amp;lt;20}] {b.progress:6.1%}&amp;quot;)
+		return &amp;quot;\n&amp;quot;.join(lines)
 
 
 if __name__ == &amp;quot;__main__&amp;quot;:
-    lib = Library()
-    lib.add(Book(&amp;quot;Thinking, Fast and Slow&amp;quot;, &amp;quot;Kahneman&amp;quot;, 499))
-    lib.add(Book(&amp;quot;The Undoing Project&amp;quot;, &amp;quot;Lewis&amp;quot;, 362))
-    lib.books[0].read(120)
-    lib.books[1].read(400)
-    print(lib.summary())
-    print(f&amp;quot;Still reading: {len(lib.unfinished())} book(s)&amp;quot;)
+	lib = Library()
+	lib.add(Book(&amp;quot;Thinking, Fast and Slow&amp;quot;, &amp;quot;Kahneman&amp;quot;, 499))
+	lib.add(Book(&amp;quot;The Undoing Project&amp;quot;, &amp;quot;Lewis&amp;quot;, 362))
+	lib.books[0].read(120)
+	lib.books[1].read(400)
+	print(lib.summary())
+	print(f&amp;quot;Still reading: {len(lib.unfinished())} book(s)&amp;quot;)
 &lt;/code&gt;&lt;/pre&gt;</description>
   </item>
 </channel>
